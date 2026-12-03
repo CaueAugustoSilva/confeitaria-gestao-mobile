@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Confeitaria Gestão",
+    "slug": "confeitaria-gestao",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.com.confeitaria.gestao"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFDF2",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "br.com.confeitaria.gestao"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "confeitaria",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permite escolher fotos dos seus bolos para o catálogo.",
+          "cameraPermission": "Permite fotografar seus bolos para o catálogo."
+        }
+      ]
+    ]
+  }
+}
