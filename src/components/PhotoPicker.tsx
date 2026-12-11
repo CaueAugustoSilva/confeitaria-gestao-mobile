@@ -25,7 +25,8 @@ export function PhotoPicker({ uri, onChange }: Props) {
       const local = await escolherFoto(origem);
       if (!local) return;
       setEnviando(true);
-      onChange(await enviarFoto(local, user.id));
+      const fotoSalva = await enviarFoto(local, user.id);
+      onChange(fotoSalva);
       haptico.sucesso();
     } catch (e) {
       haptico.erro();
@@ -64,7 +65,8 @@ export function PhotoPicker({ uri, onChange }: Props) {
       ) : (
         <View style={styles.placeholder}>
           <Ionicons name="camera-outline" size={32} color={colors.primary} />
-          <Text style={styles.text}>Adicionar foto do bolo</Text>
+          <Text style={styles.text}>Adicionar foto do produto</Text>
+          <Text style={styles.hint}>Escolha uma imagem ou use a câmera</Text>
         </View>
       )}
       {enviando ? (
@@ -91,6 +93,7 @@ const styles = StyleSheet.create({
   image: { width: '100%', height: '100%' },
   placeholder: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6 },
   text: { color: colors.primaryDark, fontWeight: '600' },
+  hint: { color: colors.primaryDark, fontSize: 12, opacity: 0.8 },
   overlay: {
     ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(51,38,31,0.55)',

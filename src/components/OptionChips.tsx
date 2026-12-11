@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/theme';
 
@@ -10,9 +10,13 @@ type Props<T extends string> = {
   onChange: (value: T) => void;
 };
 
+/**
+ * Opções compactas e responsivas: o contêiner não cresce verticalmente
+ * quando a tela é exibida no navegador ou em tablets.
+ */
 export function OptionChips<T extends string>({ options, value, onChange }: Props<T>) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} keyboardShouldPersistTaps="handled">
+    <View style={styles.row}>
       {options.map((o) => {
         const ativo = o.value === value;
         return (
@@ -20,28 +24,40 @@ export function OptionChips<T extends string>({ options, value, onChange }: Prop
             key={o.value}
             onPress={() => onChange(o.value)}
             accessibilityRole="button"
+            accessibilityLabel={o.label}
             accessibilityState={{ selected: ativo }}
-            style={[styles.chip, ativo && styles.chipAtivo]}
+            style={({ pressed }) => [styles.chip, ativo && styles.chipAtivo, pressed && styles.pressed]}
           >
             <Text style={[styles.text, ativo && styles.textAtivo]}>{o.label}</Text>
           </Pressable>
         );
       })}
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { gap: 8, paddingVertical: 2, paddingRight: 4 },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-start',
+    alignContent: 'flex-start',
+    gap: 8,
+    paddingVertical: 2,
+  },
   chip: {
+    alignSelf: 'flex-start',
+    minHeight: 38,
     paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 999,
+    paddingVertical: 9,
+    borderRadius: 12,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: '#fff',
+    backgroundColor: colors.card,
+    justifyContent: 'center',
   },
-  chipAtivo: { backgroundColor: colors.primary, borderColor: colors.primary },
-  text: { color: colors.choco, fontWeight: '600', fontSize: 14 },
-  textAtivo: { color: '#fff' },
+  chipAtivo: { backgroundColor: colors.primarySoft, borderColor: colors.primaryDark },
+  pressed: { opacity: 0.75 },
+  text: { color: colors.choco, fontWeight: '600', fontSize: 13 },
+  textAtivo: { color: colors.primaryDark, fontWeight: '700' },
 });

@@ -14,6 +14,31 @@ export type Collection<T extends { id: string }> = {
   remove: (id: string) => Promise<void>;
 };
 
+/** Mostra a causa do erro sem exibir chaves, tokens ou dados pessoais.
+ * Os códigos PostgREST/PostgreSQL facilitam identificar problemas de configuração.
+ */
+function mensagemCarregamento(erro: unknown, tabela: string): string {
+  const e = erro as { code?: string; message?: string; details?: string } | null;
+  const codigo = typeof e?.code === 'string' ? e.code : '';
+  const mensagem = typeof e?.message === 'string' ? e.message : '';
+  const texto = mensagem.toLowerCase();
+  let motivo: string;
+  if (codigo === '42P01' || codigo === 'PGRST205' || texto.includes('could not find the table')) {
+    motivo = 'Tabela não encontrada neste projeto. Confirme o projeto do .env e a tabela no Table Editor.';
+  } else if (codigo === '42501' || texto.includes('permission denied')) {
+    motivo = 'Permissão negada. Confira a sessão autenticada e as políticas RLS.';
+  } else if (codigo === 'PGRST301' || texto.includes('jwt') || texto.includes('invalid api key') || texto.includes('api key')) {
+    motivo = 'Chave ou sessão inválida. Confira URL, chave publicável e faça logout/login.';
+  } else if (texto.includes('fetch') || texto.includes('network') || texto.includes('failed to fetch')) {
+    motivo = 'Falha de rede. Confirme internet, URL do Supabase e disponibilidade do projeto.';
+  } else if (codigo === '42703' || texto.includes('column')) {
+    motivo = 'Coluna inexistente ou esquema desatualizado. Confira o schema.sql e o projeto do .env.';
+  } else {
+    motivo = mensagem ? mensagem.slice(0, 220) : 'Erro desconhecido durante a consulta.';
+  }
+  return `Falha ao carregar ${tabela}${codigo ? ` (${codigo})` : ''}: ${motivo}`;
+}
+
 /** Camada de dados única: AsyncStorage por usuário (padrão) ou Supabase com RLS (opcional).
  * Não altera o estado antes de uma escrita bem-sucedida. As escritas locais são serializadas. */
 export function useCollection<T extends { id: string }>(
@@ -53,8 +78,9 @@ export function useCollection<T extends { id: string }>(
       if (idChamada !== geracao.current) return;
       atual.current = dados;
       setItems(dados);
-    } catch {
-      if (idChamada === geracao.current) setError('Não foi possível carregar os dados. Toque em tentar novamente.');
+    } catch (erro) {
+      console.error(`[Confeitaria Gestão] Falha ao carregar ${config.table}:`, erro);
+      if (idChamada === geracao.current) setError(mensagemCarregamento(erro, config.table));
     } finally {
       if (idChamada === geracao.current) setLoading(false);
     }
