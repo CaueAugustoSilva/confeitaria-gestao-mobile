@@ -1,8 +1,6 @@
-# 🍰 Confeitaria Gestão
+# Confeitaria Gestão
 
 **Aplicativo mobile autoral de precificação e gestão de uma confeitaria.** Criado com **React Native, Expo SDK 58 e TypeScript**, permite calcular custos de receitas, sugerir preços de venda e acompanhar vendas e despesas.
-
-> **Pronto para iniciar sem servidor:** o modo local é o padrão. A integração com Supabase é opcional para uso com banco de dados remoto. O projeto contém uma conta de demonstração com dados de exemplo.
 
 ## 1. Problema e proposta
 
@@ -39,7 +37,7 @@ npx expo start
 
 **Limitação importante:** é um login **local de demonstração**, não uma autenticação de segurança corporativa. Em um aparelho comprometido, armazenamento do app e hashes locais não substituem um backend de identidade com controles contra tentativas de força bruta. Desinstalar o app pode apagar dados e fotos locais. **Modo local e nuvem possuem conjuntos de dados independentes; ativar Supabase não migra automaticamente os dados locais.**
 
-## 3. Requisitos do professor: rastreabilidade
+## 3. Rastreabilidade
 
 | Exigência | Implementação e evidência prática |
 |---|---|
@@ -118,52 +116,3 @@ npm test               # Testes de validação, números, datas, unidades e cust
 npx tsc --noEmit        # Verificação de tipos após npm install
 npx expo start -c       # Limpar cache se necessário
 ```
-
-Os testes automatizados cobrem regras de negócio que não dependem de celular. **O professor exige demonstração em dispositivo físico**, portanto é indispensável testar login, CRUD, fotos, reabertura e logout no aparelho antes da apresentação. Veja `docs/CHECKLIST_TESTES.md`.
-
-## 7. Capturas REAIS do smartphone — ação obrigatória antes do envio
-
-Os prints devem ser capturados **na execução real em um smartphone**. Como um ZIP de código não permite simular a câmera e uma sessão física do avaliador, **não incluí imagens fictícias**. Tire screenshots da versão executada no aparelho e salve com estes nomes (sem dados pessoais):
-
-| Arquivo esperado em `docs/screenshots/` | O que mostrar |
-|---|---|
-| `01-login.png` | Tela de login com a marca do app |
-| `02-painel.png` | Início com os dados demonstrativos |
-| `03-catalogo.png` | Lista de produtos |
-| `04-receita.png` | Produto e prévia de custos/preços |
-| `05-financeiro.png` | Entradas/saídas e filtros |
-| `06-foto.png` | Formulário com foto feita pela câmera ou selecionada na galeria |
-
-**Depois de inserir os arquivos no repositório**, substitua este parágrafo pelas imagens Markdown, por exemplo: `![Login no celular](docs/screenshots/01-login.png)` e equivalente para as demais. O critério de capturas reais no README só fica atendido **após esse passo**.
-
-## 8. Publicação pública no GitHub
-
-O ZIP inclui o **histórico de commits já existente** do projeto. Abra o diretório em um terminal, crie um repositório **público vazio** no GitHub e conecte-o (substitua o URL):
-
-```bash
-git remote add origin https://github.com/SEU-USUARIO/confeitaria-gestao.git
-git branch -M main
-git add README.md docs/screenshots
-git commit -m "docs: inclui capturas reais do celular"   # faça isso depois de adicionar os prints
-git push -u origin main
-```
-
-Se já existir um remoto `origin`, use `git remote -v` para conferir, em vez de adicioná-lo novamente. Não publique `.env` nem outros segredos. O histórico anterior e o commit de aprimoramento devem permanecer no GitHub. **O envio do link público no ambiente virtual e o teste no smartphone são responsabilidades de quem apresenta.**
-
-## 9. Roteiro da apresentação
-
-O roteiro detalhado de **8–12 minutos** está em [`docs/ROTEIRO_APRESENTACAO.md`](docs/ROTEIRO_APRESENTACAO.md). Ele inclui login inválido e válido, CRUD completo, câmera, fechamento/reabertura com sessão preservada, logout, bloqueio das rotas e explicação dos diretórios.
-
----
-
-**Contexto:** projeto acadêmico autoral. Os valores de demonstração são fictícios e não devem ser utilizados diretamente como orçamento comercial.
-
-## Melhorias da interface e conta (dezembro de 2026)
-
-- **Início:** navegue entre os meses do resumo financeiro com as setas. Os totais são recalculados a partir dos lançamentos do mês selecionado; o catálogo e o ranking continuam globais.
-- **Visual:** cartões financeiros com fundo branco; botões principais sem ícones decorativos; barra de abas com contorno, sombra e espaço inferior na web.
-- **Perfil:** abra a aba **Perfil** para alterar nome, nome da confeitaria, e-mail e senha, com validação e feedback.
-- **Modo local:** mudanças ficam neste dispositivo. A senha anterior é exigida para trocá-la; cada conta mantém o mesmo identificador e seus registros.
-- **Supabase:** alterações de e-mail podem exigir confirmação de endereço de acordo com as opções de autenticação do projeto. A mudança de senha confirma a senha atual antes de atualizar.
-
-Para facilitar a cópia manual, a entrega inclui a pasta `ARQUIVOS_MODIFICADOS_PARA_COPIAR`, com o conteúdo **completo** de cada um dos seis arquivos editados e a indicação exata do destino no projeto.
